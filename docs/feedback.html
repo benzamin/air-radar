@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback and help: Air Radar for LG TV</title>
+<meta name="description" content="Report a problem, suggest an idea, or say which LG TV you got Air Radar running on. By email or GitHub.">
+<link rel="canonical" href="https://benzamin.github.io/air-radar/feedback.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Air Radar">
+<meta property="og:title" content="Feedback and help: Air Radar for LG TV">
+<meta property="og:description" content="Report a problem, suggest an idea, or say which LG TV you got Air Radar running on. By email or GitHub.">
+<meta property="og:url" content="https://benzamin.github.io/air-radar/feedback.html">
+<meta property="og:image" content="https://benzamin.github.io/air-radar/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Air Radar on a TV screen, showing planes around Dhaka airport">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dfeaf0">
+<link rel="icon" href="images/icon.png">
+<link rel="preload" href="fonts/b612-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://benzamin.github.io/air-radar/feedback.html", "url": "https://benzamin.github.io/air-radar/feedback.html", "name": "Feedback and help: Air Radar for LG TV", "description": "Report a problem, suggest an idea, or say which LG TV you got Air Radar running on. By email or GitHub.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Air Radar", "url": "https://benzamin.github.io/air-radar/"}}, {"@type": "ContactPage", "name": "Air Radar feedback", "url": "https://benzamin.github.io/air-radar/feedback.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="./">Air Radar</a><nav aria-label="Main"><a href="./">Home</a><a href="how-to.html">Install</a><a href="how-it-works.html">How it works</a><a href="feedback.html" aria-current=page>Feedback</a><a href="https://github.com/benzamin/air-radar">GitHub</a></nav></header>
+<main id="main">
+
+<div class="doc">
+<h1>Tell me how it went</h1>
+<p class="lead">Did it work on your TV? Is something wrong or missing? I’d like to know.</p>
+<form id="form" class="form">
+<label for="kind">What is it about?</label><select id="kind"><option>It works on my TV</option><option>Something is broken</option><option>I have an idea</option><option>Something else</option></select>
+<label for="tv">Your TV model <span>(optional)</span></label><input id="tv" placeholder="LG C3 55 inch" autocomplete="off">
+<label for="msg">Your message</label><textarea id="msg" rows="6" required></textarea>
+<button class="btn">Write the email</button>
+<p class="hint">This opens your email app with the message filled in. Nothing is sent until you send it.</p>
+</form>
+<p>Or write directly to <a href="mailto:benzamin1985@gmail.com?subject=Air%20Radar">benzamin1985@gmail.com</a>.</p>
+<h2>Prefer GitHub?</h2>
+<p>For bugs, <a href="https://github.com/benzamin/air-radar/issues/new">open an issue</a> so others can see the answer. Leave out your OpenSky key and the files that contain it.</p>
+</div>
+<script>
+document.getElementById('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  location.href = 'mailto:benzamin1985@gmail.com?subject=' + encodeURIComponent('Air Radar: ' + v('kind')) +
+    '&body=' + encodeURIComponent(v('msg') + (v('tv') ? '\r\n\r\nTV: ' + v('tv') : ''));
+});
+</script>
+
+</main>
+<footer class="foot">
+<p>Made by <a href="http://benzam.in">Benzamin Basher</a>. Also from <a href="https://redgreen.studio">RedGreen Studio</a>: a private photo vault and free browser tools.</p>
+<p>Free and open source under the <a href="https://github.com/benzamin/air-radar/blob/main/LICENSE">MIT licence</a>. Not affiliated with LG Electronics, the OpenSky Network or Flightradar24. Not for navigation or safety use.</p>
+</footer>
+</body>
+</html>

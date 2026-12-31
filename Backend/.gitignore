@@ -1,0 +1,11 @@
+# Your TV pairing and developer session
+config.json
+devmode-token.txt
+companion.log*
+
+# Go
+vendor/
+*.test
+*.out
+/companion
+/companion.exe

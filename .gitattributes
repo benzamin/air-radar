@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
+*.exe binary
+Backend/mac/radar-companion-* binary
+*.woff2 binary
+*.png binary
+*.webp binary
+LgApp/app/data/** linguist-generated
+LgApp/app/js/vt.js linguist-vendored

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Air Radar works: data, focus rules and remote control</title>
+<meta name="description" content="How Air Radar chooses which plane to show, what each remote button does, where the flight and map data comes from, and answers to common questions.">
+<link rel="canonical" href="https://benzamin.github.io/air-radar/how-it-works.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Air Radar">
+<meta property="og:title" content="How Air Radar works: data, focus rules and remote control">
+<meta property="og:description" content="How Air Radar chooses which plane to show, what each remote button does, where the flight and map data comes from, and answers to common questions.">
+<meta property="og:url" content="https://benzamin.github.io/air-radar/how-it-works.html">
+<meta property="og:image" content="https://benzamin.github.io/air-radar/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Air Radar on a TV screen, showing planes around Dhaka airport">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dfeaf0">
+<link rel="icon" href="images/icon.png">
+<link rel="preload" href="fonts/b612-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://benzamin.github.io/air-radar/how-it-works.html", "url": "https://benzamin.github.io/air-radar/how-it-works.html", "name": "How Air Radar works: data, focus rules and remote control", "description": "How Air Radar chooses which plane to show, what each remote button does, where the flight and map data comes from, and answers to common questions.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Air Radar", "url": "https://benzamin.github.io/air-radar/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Air Radar free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The app is free and open source under the MIT licence. You need free accounts with OpenSky and LG."}}, {"@type": "Question", "name": "Can it replace the LG screensaver?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly, because LG doesn’t allow it. The optional companion app opens Air Radar after the TV has been idle on its home screen for 5 minutes."}}, {"@type": "Question", "name": "Do I need to root my TV?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses LG’s own Developer Mode."}}, {"@type": "Question", "name": "Which LG TVs does it work on?", "acceptedAnswer": {"@type": "Answer", "text": "It has been tested on an LG C3. Other LG webOS TVs from 2022 onwards will probably work, but nobody has confirmed them yet."}}, {"@type": "Question", "name": "Why is a plane missing?", "acceptedAnswer": {"@type": "Answer", "text": "Planes appear only when a volunteer’s receiver picks them up. Coverage is thin in some places, especially close to the ground."}}, {"@type": "Question", "name": "Why does it say “Probable arrival”?", "acceptedAnswer": {"@type": "Answer", "text": "Planes don’t broadcast their destination. If the route isn’t in the database, the app judges from where the plane is heading and whether it’s descending."}}, {"@type": "Question", "name": "Does it collect my data?", "acceptedAnswer": {"@type": "Answer", "text": "No. There are no accounts, ads or tracking. Your settings and key stay on your TV. The TV asks the flight and map services for data directly, so they can see your IP address and the area you’re viewing."}}, {"@type": "Question", "name": "Will it damage an OLED screen?", "acceptedAnswer": {"@type": "Answer", "text": "It’s designed to be gentle: a dark picture that shifts every minute, swaps sides every 15 minutes and goes dark after 1 to 4 hours. No app can promise zero burn-in."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="./">Air Radar</a><nav aria-label="Main"><a href="./">Home</a><a href="how-to.html">Install</a><a href="how-it-works.html" aria-current=page>How it works</a><a href="feedback.html">Feedback</a><a href="https://github.com/benzamin/air-radar">GitHub</a></nav></header>
+<main id="main">
+
+<div class="doc">
+<h1>How Air Radar works</h1>
+<p class="lead">Every 5 seconds the TV asks OpenSky for the planes within 100 nautical miles of your airport. Between updates, each plane glides along its last known course.</p>
+<h2 id="focus">Which plane gets the panel</h2>
+<ol><li>A plane landing within 5 nautical miles, closest first. The radar zooms in until it’s down.</li><li>If nothing is landing, a plane taking off, until it’s 5 nautical miles away.</li><li>Otherwise, the nearest arrivals take turns, 10 seconds each.</li></ol>
+<h2 id="remote">Remote control</h2>
+<table><thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>OK</td><td>Opens settings</td></tr><tr><td>Left</td><td>Shows a wider area</td></tr><tr><td>Right</td><td>Moves closer: 50, 25, 10, 5 nautical miles</td></tr><tr><td>Up and Down</td><td>Previous and next plane</td></tr><tr><td>Back</td><td>Closes settings, or the app</td></tr></tbody></table>
+<h2 id="data">Where the data comes from</h2>
+<table><thead><tr><th scope="col">What</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><td>Live positions</td><td><a href="https://opensky-network.org">The OpenSky Network</a>, with <a href="https://adsb.fi">adsb.fi</a> as backup</td></tr>
+<tr><td>Routes and airlines</td><td><a href="https://github.com/vradarserver/standing-data">Virtual Radar Server standing data</a></td></tr>
+<tr><td>Aircraft models</td><td><a href="https://github.com/wiedehopf/tar1090-db">tar1090-db</a></td></tr>
+<tr><td>Airports</td><td><a href="https://ourairports.com">OurAirports</a></td></tr>
+<tr><td>Wide map</td><td><a href="https://www.naturalearthdata.com">Natural Earth</a> and <a href="https://www.geonames.org">GeoNames</a>, built into the app</td></tr>
+<tr><td>Close-up map</td><td><a href="https://openfreemap.org">OpenFreeMap</a>, © OpenMapTiles, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></td></tr></tbody></table>
+<p>Routes and aircraft details are saved on the TV and refreshed every 7 days. A free OpenSky account allows about 5½ hours of viewing a day.</p>
+<p>These services have their own rules. OpenSky’s standard licence covers non-profit research and education, and adsb.fi is for personal, non-commercial use.</p>
+<h2 id="questions">Common questions</h2>
+<details><summary>Is Air Radar free?</summary><p>Yes. The app is free and open source under the MIT licence. You need free accounts with OpenSky and LG.</p></details><details><summary>Can it replace the LG screensaver?</summary><p>Not directly, because LG doesn’t allow it. The optional companion app opens Air Radar after the TV has been idle on its home screen for 5 minutes.</p></details><details><summary>Do I need to root my TV?</summary><p>No. It uses LG’s own Developer Mode.</p></details><details><summary>Which LG TVs does it work on?</summary><p>It has been tested on an LG C3. Other LG webOS TVs from 2022 onwards will probably work, but nobody has confirmed them yet.</p></details><details><summary>Why is a plane missing?</summary><p>Planes appear only when a volunteer’s receiver picks them up. Coverage is thin in some places, especially close to the ground.</p></details><details><summary>Why does it say “Probable arrival”?</summary><p>Planes don’t broadcast their destination. If the route isn’t in the database, the app judges from where the plane is heading and whether it’s descending.</p></details><details><summary>Does it collect my data?</summary><p>No. There are no accounts, ads or tracking. Your settings and key stay on your TV. The TV asks the flight and map services for data directly, so they can see your IP address and the area you’re viewing.</p></details><details><summary>Will it damage an OLED screen?</summary><p>It’s designed to be gentle: a dark picture that shifts every minute, swaps sides every 15 minutes and goes dark after 1 to 4 hours. No app can promise zero burn-in.</p></details>
+</div>
+
+</main>
+<footer class="foot">
+<p>Made by <a href="http://benzam.in">Benzamin Basher</a>. Also from <a href="https://redgreen.studio">RedGreen Studio</a>: a private photo vault and free browser tools.</p>
+<p>Free and open source under the <a href="https://github.com/benzamin/air-radar/blob/main/LICENSE">MIT licence</a>. Not affiliated with LG Electronics, the OpenSky Network or Flightradar24. Not for navigation or safety use.</p>
+</footer>
+</body>
+</html>

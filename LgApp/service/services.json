@@ -1,0 +1,1 @@
+{ "id": "com.airradar.tv.service", "description": "Fetches flight data for Air Radar", "services": [{ "name": "com.airradar.tv.service", "description": "Fetches flight data for Air Radar" }] }

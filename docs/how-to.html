@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to install Air Radar on an LG TV (Mac and Windows)</title>
+<meta name="description" content="Step-by-step: get an OpenSky key, turn on LG Developer Mode and Key Server, find your TV’s IP address, and install Air Radar from a Mac or Windows PC.">
+<link rel="canonical" href="https://benzamin.github.io/air-radar/how-to.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Air Radar">
+<meta property="og:title" content="How to install Air Radar on an LG TV (Mac and Windows)">
+<meta property="og:description" content="Step-by-step: get an OpenSky key, turn on LG Developer Mode and Key Server, find your TV’s IP address, and install Air Radar from a Mac or Windows PC.">
+<meta property="og:url" content="https://benzamin.github.io/air-radar/how-to.html">
+<meta property="og:image" content="https://benzamin.github.io/air-radar/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Air Radar on a TV screen, showing planes around Dhaka airport">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dfeaf0">
+<link rel="icon" href="images/icon.png">
+<link rel="preload" href="fonts/b612-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://benzamin.github.io/air-radar/how-to.html", "url": "https://benzamin.github.io/air-radar/how-to.html", "name": "How to install Air Radar on an LG TV (Mac and Windows)", "description": "Step-by-step: get an OpenSky key, turn on LG Developer Mode and Key Server, find your TV’s IP address, and install Air Radar from a Mac or Windows PC.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Air Radar", "url": "https://benzamin.github.io/air-radar/"}}, {"@type": "HowTo", "name": "Install Air Radar on an LG TV", "totalTime": "PT20M", "tool": [{"@type": "HowToTool", "name": "Mac or Windows PC with Node.js 20 or newer"}], "supply": [{"@type": "HowToSupply", "name": "LG webOS TV"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Download the project", "text": "Download the ZIP from GitHub and unpack it, or clone the repository.", "url": "https://benzamin.github.io/air-radar/how-to.html#download"}, {"@type": "HowToStep", "position": 2, "name": "Get your OpenSky key", "text": "Create a free OpenSky account, open the account page, create an API client and download credentials.json. Put the file next to the LgApp folder.", "url": "https://benzamin.github.io/air-radar/how-to.html#opensky"}, {"@type": "HowToStep", "position": 3, "name": "Turn on Developer Mode", "text": "Create an LG developer account, install the Developer Mode app on the TV, sign in, turn on Dev Mode Status, and after the restart turn on Key Server.", "url": "https://benzamin.github.io/air-radar/how-to.html#developer-mode"}, {"@type": "HowToStep", "position": 4, "name": "Find the TV’s IP address", "text": "Open the TV’s network settings and note the IP address of the current connection.", "url": "https://benzamin.github.io/air-radar/how-to.html#ip-address"}, {"@type": "HowToStep", "position": 5, "name": "Install the app", "text": "Run deploy.sh on a Mac or deploy.bat on Windows with the TV’s IP address, then type the passphrase shown in the Developer Mode app.", "url": "https://benzamin.github.io/air-radar/how-to.html#deploy"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="./">Air Radar</a><nav aria-label="Main"><a href="./">Home</a><a href="how-to.html" aria-current=page>Install</a><a href="how-it-works.html">How it works</a><a href="feedback.html">Feedback</a><a href="https://github.com/benzamin/air-radar">GitHub</a></nav></header>
+<main id="main">
+
+<div class="doc">
+<h1>Install Air Radar on your LG TV</h1>
+<p class="lead">Allow about 20 minutes the first time. You need an LG webOS TV and a Mac or Windows PC on the same network.</p>
+<nav class="toc" aria-label="On this page"><ol><li><a href="#download">Download the project</a></li><li><a href="#opensky">Get your OpenSky key</a></li><li><a href="#developer-mode">Turn on Developer Mode</a></li><li><a href="#ip-address">Find the TV’s IP address</a></li><li><a href="#deploy">Install the app</a></li></ol><p>Then, if you like: <a href="#automatic">start it automatically</a>, <a href="#preview">preview it on your computer</a>, <a href="#update">update it</a>, or <a href="#problems">fix a problem</a>.</p></nav>
+<h2 id="download">1. Download the project</h2>
+<p><a class="btn" href="https://github.com/benzamin/air-radar/archive/refs/heads/main.zip">Download the ZIP</a></p>
+<p>Unpack it. You’ll get a folder called <code>air-radar-main</code>. If you use Git, clone it instead:</p>
+<pre><code>git clone https://github.com/benzamin/air-radar.git</code></pre>
+<p>Also install <a href="https://nodejs.org">Node.js</a>, version 20 or newer. The installer needs it.</p>
+<h2 id="opensky">2. Get your OpenSky key</h2>
+<ol><li>Create a free account at <a href="https://opensky-network.org">opensky-network.org</a> and sign in.</li><li>Open your <a href="https://opensky-network.org/my-opensky/account">OpenSky account page</a> and create an API client.</li><li>Download the credentials file. It’s called <code>credentials.json</code>.</li><li>Put it in the project folder, next to <code>LgApp</code>:</li></ol>
+<pre><code>air-radar-main/
+  credentials.json   (your key)
+  deploy.sh
+  deploy.bat
+  LgApp/
+  Backend/</code></pre>
+<p>The key gets packed into the app on your TV. Don’t share <code>credentials.json</code> or the <code>.ipk</code> file the installer builds.</p>
+<p><strong>Check OpenSky’s terms first.</strong> Its standard licence covers non-profit research and education, and live products or services need written permission. Read the <a href="https://opensky-network.org/about/terms-of-use">OpenSky terms of use</a> to see whether they fit how you’ll use it.</p>
+<h2 id="developer-mode">3. Turn on Developer Mode</h2>
+<ol><li>Create a free account at <a href="https://webostv.developer.lge.com">LG’s developer site</a>.</li><li>On the TV, open the app store, search for <strong>Developer Mode</strong> and install it.</li><li>Open it and sign in with that account.</li><li>Turn on <strong>Dev Mode Status</strong>. The TV restarts.</li><li>Open the app again and turn on <strong>Key Server</strong>. Leave this screen open, because you’ll need its 6-character passphrase.</li></ol>
+<h2 id="ip-address">4. Find the TV’s IP address</h2>
+<p>On the TV, open <strong>Settings</strong>, then <strong>All Settings</strong>, <strong>General</strong>, <strong>Network</strong>. Choose your Wi-Fi or wired connection and open its advanced settings. Menu names vary a little between models.</p>
+<p>The address looks like <code>192.168.1.50</code>. If you plan to use the companion app, set your router to always give the TV the same address.</p>
+<h2 id="deploy">5. Install the app</h2>
+<h3>On a Mac</h3>
+<p>Open Terminal and run these, with your TV’s address:</p>
+<pre><code>cd ~/Downloads/air-radar-main
+bash deploy.sh 192.168.1.50</code></pre>
+<h3>On Windows</h3>
+<p>Open the project folder and double-click <code>deploy.bat</code>. Type the TV’s address when it asks. Or use Command Prompt:</p>
+<pre><code>cd %USERPROFILE%\Downloads\air-radar-main
+deploy.bat 192.168.1.50</code></pre>
+<p>The first time, type the passphrase from the Developer Mode app. Capitals matter. When it finishes, Air Radar opens on the TV.</p>
+<h2 id="automatic">Start it automatically</h2>
+<p>LG doesn’t let apps replace its screensaver. The optional companion app gets close: it runs on a computer that stays on, and opens Air Radar after the TV has been on its home screen for 5 minutes. It never interrupts an app, HDMI or live TV. It also renews your 1,000 hours of Developer Mode every 3 days.</p>
+<p>Install Air Radar on the TV first, because that step saves a file the companion needs.</p>
+<h3>On Windows</h3>
+<ol><li>Copy the <code>Backend\windows</code> folder somewhere permanent, such as <code>C:\AirRadar</code>.</li><li>Right-click <code>install.bat</code> and choose <strong>Run as administrator</strong>.</li><li>Type the TV’s address, then accept the request on the TV.</li></ol>
+<p>It starts with Windows, even if nobody signs in. To remove it, run <code>uninstall.bat</code> as administrator.</p>
+<h3>On a Mac</h3>
+<pre><code>cd ~/Downloads/air-radar-main/Backend/mac
+bash install.sh 192.168.1.50</code></pre>
+<p>Accept the request on the TV. If macOS asks about devices on your local network, choose Allow. It runs while you’re signed in and the Mac is awake. To remove it, run <code>bash uninstall.sh</code>.</p>
+<h2 id="preview">Preview it on your computer</h2>
+<p>From the project folder, on a Mac:</p>
+<pre><code>chmod +x Backend/mac/radar-companion-*
+Backend/mac/radar-companion-arm64 -app LgApp/app preview</code></pre>
+<p>On an older Intel Mac, use <code>radar-companion-intel</code>. On Windows:</p>
+<pre><code>Backend\windows\radar-companion.exe -app LgApp\app preview</code></pre>
+<p>Then open <code>http://localhost:8787/?demo</code> for demo flights.</p>
+<h2 id="update">Update to a new version</h2>
+<p>Download the project again, copy your <code>credentials.json</code> into the new folder, and run the same install command. Your settings on the TV stay.</p>
+<h2 id="problems">If something goes wrong</h2>
+<dl class="fix">
+<dt>It can’t connect to the TV</dt><dd>Check the IP address, that the TV is on, and that both devices use the same network. Key Server must be on. It often turns itself off after a restart.</dd>
+<dt>The passphrase is refused</dt><dd>It’s case sensitive. Turn Key Server off and on, then run the install command again.</dd>
+<dt>The bottom of the screen says “no account”</dt><dd>The key wasn’t included. Check that <code>credentials.json</code> is next to the <code>LgApp</code> folder and install again.</dd>
+<dt>It says “adsb.fi” instead of “OpenSky”</dt><dd>OpenSky isn’t answering or you’ve used the day’s allowance. The app is using its backup. Settings on the TV shows the reason.</dd>
+<dt>The app vanished from the TV</dt><dd>Developer Mode expired, which removes apps installed this way. Turn it on again and reinstall. The companion prevents this.</dd>
+<dt>Your Mac says it can’t verify radar-companion</dt><dd>The program isn’t signed by Apple. <code>install.sh</code> handles that. For the preview, run <code>xattr -d com.apple.quarantine Backend/mac/radar-companion-*</code> first.</dd>
+<dt>Windows shows “Windows protected your PC”</dt><dd>The program isn’t signed by Microsoft. Choose More info, then Run anyway, or build it yourself from the code in <code>Backend</code>.</dd>
+</dl>
+<p>Still stuck? <a href="feedback.html">Send me the message you see</a>.</p>
+</div>
+
+</main>
+<footer class="foot">
+<p>Made by <a href="http://benzam.in">Benzamin Basher</a>. Also from <a href="https://redgreen.studio">RedGreen Studio</a>: a private photo vault and free browser tools.</p>
+<p>Free and open source under the <a href="https://github.com/benzamin/air-radar/blob/main/LICENSE">MIT licence</a>. Not affiliated with LG Electronics, the OpenSky Network or Flightradar24. Not for navigation or safety use.</p>
+</footer>
+</body>
+</html>

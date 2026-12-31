@@ -1,0 +1,15 @@
+# Air Radar
+
+> A free, open-source (MIT) live flight radar for LG webOS TVs. It centres on one airport and shows planes landing, taking off and passing within 100 nautical miles. Made by Benzamin Basher (http://benzam.in), RedGreen Studio (https://redgreen.studio).
+
+Air Radar is not in the LG store. Users install it from a Mac or Windows PC through LG's Developer Mode, with their own free OpenSky Network key. No rooting is needed. Tested on an LG C3; other LG TVs from 2022 onwards are likely but unconfirmed. It is not affiliated with LG, OpenSky or Flightradar24.
+
+## Pages
+- [Home](https://benzamin.github.io/air-radar/): what it does, with screenshots
+- [Install guide](https://benzamin.github.io/air-radar/how-to.html): OpenSky key, Developer Mode, IP address, deploy.sh (Mac) or deploy.bat (Windows), companion app, troubleshooting
+- [How it works](https://benzamin.github.io/air-radar/how-it-works.html): which plane is shown, remote control, data sources, common questions
+- [Feedback](https://benzamin.github.io/air-radar/feedback.html): email and GitHub issues
+
+## Source
+- [GitHub repository](https://github.com/benzamin/air-radar)
+- [Download ZIP](https://github.com/benzamin/air-radar/archive/refs/heads/main.zip)

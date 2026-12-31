@@ -1,0 +1,7 @@
+# Contains your OpenSky key
+app/credentials.js
+build/
+
+# Downloaded tools
+node_modules/
+npm-debug.log*

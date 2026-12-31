@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air Radar: a live flight radar for your LG TV</title>
+<meta name="description" content="Free, open-source app that turns an LG webOS TV into a live radar of the planes landing at and taking off from your airport. Install it from a Mac or Windows PC.">
+<link rel="canonical" href="https://benzamin.github.io/air-radar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Air Radar">
+<meta property="og:title" content="Air Radar: a live flight radar for your LG TV">
+<meta property="og:description" content="Free, open-source app that turns an LG webOS TV into a live radar of the planes landing at and taking off from your airport. Install it from a Mac or Windows PC.">
+<meta property="og:url" content="https://benzamin.github.io/air-radar/">
+<meta property="og:image" content="https://benzamin.github.io/air-radar/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Air Radar on a TV screen, showing planes around Dhaka airport">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dfeaf0">
+<link rel="icon" href="images/icon.png">
+<link rel="preload" href="fonts/b612-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://benzamin.github.io/air-radar/", "url": "https://benzamin.github.io/air-radar/", "name": "Air Radar: a live flight radar for your LG TV", "description": "Free, open-source app that turns an LG webOS TV into a live radar of the planes landing at and taking off from your airport. Install it from a Mac or Windows PC.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Air Radar", "url": "https://benzamin.github.io/air-radar/"}}, {"@type": "SoftwareApplication", "@id": "https://benzamin.github.io/air-radar/#app", "name": "Air Radar", "description": "A free, open-source live flight radar for LG webOS TVs. It shows the planes landing at and taking off from one airport.", "applicationCategory": "EntertainmentApplication", "operatingSystem": "LG webOS TV", "softwareVersion": "1.1.0", "url": "https://benzamin.github.io/air-radar/", "downloadUrl": "https://github.com/benzamin/air-radar/archive/refs/heads/main.zip", "license": "https://opensource.org/license/mit", "screenshot": "https://benzamin.github.io/air-radar/images/radar-100nm.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "@id": "https://benzamin.github.io/air-radar/#author", "name": "Benzamin Basher", "url": "http://benzam.in", "sameAs": ["https://github.com/benzamin"]}}, {"@type": "SoftwareSourceCode", "name": "air-radar", "codeRepository": "https://github.com/benzamin/air-radar", "programmingLanguage": ["JavaScript", "Go"], "license": "https://opensource.org/license/mit", "author": {"@id": "https://benzamin.github.io/air-radar/#author"}}, {"@type": "Person", "@id": "https://benzamin.github.io/air-radar/#author", "name": "Benzamin Basher", "url": "http://benzam.in", "sameAs": ["https://github.com/benzamin"]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="./">Air Radar</a><nav aria-label="Main"><a href="./" aria-current=page>Home</a><a href="how-to.html">Install</a><a href="how-it-works.html">How it works</a><a href="feedback.html">Feedback</a><a href="https://github.com/benzamin/air-radar">GitHub</a></nav></header>
+<main id="main">
+
+<section class="hero">
+<h1>Watch planes land at your airport, live on your LG TV</h1>
+<p class="lead">Air Radar turns an idle TV into a radar screen. Your airport sits in the middle, planes glide across a dark map, and the panel tells you which flight you’re looking at.</p>
+<p class="acts"><a class="btn" href="how-to.html">Install it on your TV</a><a href="https://github.com/benzamin/air-radar">See the code on GitHub</a></p>
+<figure class="tv"><img src="images/radar-100nm.webp" width="1600" height="900" alt="Air Radar on a TV: a round radar over a dark map of Bangladesh with Dhaka airport in the centre. One plane is amber, and the panel shows its route, aircraft, altitude, speed and distance." fetchpriority="high"><figcaption>Demo flights around Dhaka. With your own key, you see live ones.</figcaption></figure>
+</section>
+<section class="pair"><div><h2>One plane at a time</h2><p>The panel moves to the next arrival every 10 seconds. The plane it describes turns the same amber on the map, so you always know which one it means.</p><p>You get the airline, route, aircraft model, altitude, speed, distance and minutes to landing.</p></div>
+<figure><img src="images/landing-5nm.webp" width="1600" height="900" alt="A plane about to land, shown in amber on the runway’s dashed centreline, with the panel saying Landing" loading="lazy"></figure></section>
+<section class="pair flip"><div><h2>It zooms in when it matters</h2><p>When a plane comes within 5 nautical miles to land, the radar closes in and stays with it until touchdown. If nothing is landing, it follows take-offs instead.</p><p>You can also zoom yourself with the remote: 100, 50, 25, 10 or 5 nautical miles.</p></div>
+<figure><img src="images/takeoff-5nm.webp" width="1600" height="900" alt="A plane climbing away from Dhaka airport at 5 nautical mile range, with the panel saying Taking off" loading="lazy"></figure></section>
+<section class="pair"><div><h2>Any of 3,244 airports</h2><p>Search by city or code in the settings. The clock changes to that airport’s local time.</p><p>The picture shifts slightly every minute, swaps sides every 15 minutes and goes dark after a time you choose, to go easy on OLED screens.</p></div>
+<figure><img src="images/settings.webp" width="1600" height="900" alt="The settings screen, with airport, range, zoom, timer and demo options" loading="lazy"></figure></section>
+<section class="approach" aria-labelledby="ap"><h2 id="ap">Five steps to touchdown</h2><p>You need an LG webOS TV, a Mac or Windows PC on the same network, and two free accounts: OpenSky for flight data and LG for Developer Mode.</p>
+<ol class="profile"><li><a href="how-to.html#download">Download</a><span>Get the project from GitHub</span></li><li><a href="how-to.html#opensky">Get a key</a><span>Free OpenSky account</span></li><li><a href="how-to.html#developer-mode">Prepare the TV</a><span>Developer Mode and Key Server</span></li><li><a href="how-to.html#ip-address">Find its address</a><span>The TV’s IP on your Wi-Fi</span></li><li><a href="how-to.html#deploy">Install</a><span>One command, Mac or Windows</span></li></ol>
+<p class="acts"><a class="btn" href="how-to.html">Install it on your TV</a></p></section>
+<section class="note"><h2>Before you start</h2><p>Air Radar isn’t in the LG store. It installs through LG’s Developer Mode, which runs for 1,000 hours before it needs renewing. You can renew it on the TV, or let the <a href="how-to.html#automatic">companion app</a> do it.</p><p>It has been tested on an LG C3. Other LG TVs from 2022 onwards will probably work. If you try one, <a href="feedback.html">tell me how it went</a>.</p></section>
+
+</main>
+<footer class="foot">
+<p>Made by <a href="http://benzam.in">Benzamin Basher</a>. Also from <a href="https://redgreen.studio">RedGreen Studio</a>: a private photo vault and free browser tools.</p>
+<p>Free and open source under the <a href="https://github.com/benzamin/air-radar/blob/main/LICENSE">MIT licence</a>. Not affiliated with LG Electronics, the OpenSky Network or Flightradar24. Not for navigation or safety use.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Air Radar</title>
+<meta name="viewport" content="width=1920">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="stage">
+  <canvas id="radar" width="1920" height="1080"></canvas>
+  <section id="panel">
+    <header><div><b id="apCode"></b><span id="apName"></span></div></header>
+    <article id="card">
+      <div id="tag"></div>
+      <h1 id="cs"></h1>
+      <p id="airline"></p>
+      <div id="route"><div><b id="from"></b><span id="fromCity"></span></div><i></i><div><b id="to"></b><span id="toCity"></span></div></div>
+      <p id="model"></p>
+      <dl>
+        <div><dt>Altitude</dt><dd><b id="alt"></b> ft <em id="trend"></em></dd></div>
+        <div><dt>Speed</dt><dd><b id="spd"></b> kt</dd></div>
+        <div><dt>Distance</dt><dd><b id="dst"></b> NM</dd></div>
+        <div><dt id="etaL">Arriving in</dt><dd><b id="eta"></b> min</dd></div>
+      </dl>
+      <div id="bar"><i></i></div>
+    </article>
+    <div id="empty"></div>
+    <div id="next"><h2 id="nextT"></h2><ol id="list"></ol></div>
+    <div id="clock"><span id="zone"></span><b id="time"></b><i id="ampm"></i></div>
+  </section>
+  <footer id="foot"></footer>
+</div>
+<div id="settings" hidden><div class="box">
+  <h2>Settings</h2><ul id="rows"></ul>
+  <div id="find" hidden><input id="q" placeholder="City or code, e.g. Dhaka or DAC" autocomplete="off" spellcheck="false"><ul id="hits"></ul></div>
+  <p id="info"></p>
+  <p class="credit">Flight data: The OpenSky Network, adsb.fi. Routes: Virtual Radar Server standing data. Aircraft: tar1090-db / Mictronics (ODbL). Map: Natural Earth, GeoNames (CC BY), OpenFreeMap © OpenMapTiles, data from OpenStreetMap. Airports: OurAirports.</p>
+</div></div>
+<div id="sleep" hidden></div>
+<script src="config.js"></script>
+<script src="credentials.js" onerror="void 0"></script>
+<script src="data/airports.js"></script><script src="data/places.js"></script><script src="data/airlines.js"></script><script src="data/mapindex.js"></script>
+<script src="js/core.js"></script><script src="js/net.js"></script><script src="js/store.js"></script><script src="js/feed.js"></script>
+<script src="js/demo.js"></script><script src="js/vt.js"></script><script src="js/map.js"></script><script src="js/view.js"></script><script src="js/main.js"></script>
+</body></html>

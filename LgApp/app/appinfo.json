@@ -1,0 +1,16 @@
+{
+  "id": "com.airradar.tv",
+  "version": "1.1.0",
+  "vendor": "Personal",
+  "type": "web",
+  "main": "index.html",
+  "title": "Air Radar",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "splashBackground": "splash.png",
+  "bgColor": "#000000",
+  "iconColor": "#04100f",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "screenSaverProperties": { "preferredType": 2 }
+}
