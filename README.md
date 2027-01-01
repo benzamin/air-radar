@@ -155,3 +155,23 @@ If macOS can't verify the program, run `xattr -d com.apple.quarantine Backend/ma
 Positions come from the [OpenSky Network](https://opensky-network.org), with [adsb.fi](https://adsb.fi) as backup (personal, non-commercial use only). See [THIRD-PARTY.md](THIRD-PARTY.md) for everything else.
 
 Made by [Benzamin Basher](http://benzam.in), [RedGreen Studio](https://redgreen.studio). [MIT licence](LICENSE). Not affiliated with LG Electronics, OpenSky or Flightradar24. Not for navigation or safety use.
+
+## Troubleshooting
+
+**The installer can't connect to the TV.** Check the IP address and that both devices are on the same network. Key Server must be on, and it often turns itself off after a restart.
+
+**The screen says "no account".** Your OpenSky key wasn't included. Put `credentials.json` next to `LgApp` and install again.
+
+**The companion says `403 Pairing rejected: blacklisted certificate detected`.** Recent LG firmware blocks a certificate that older copies of the companion used. Download the latest version, replace `radar-companion.exe` (Windows) or the `Backend/mac` folder (Mac), and run the companion's installer again.
+
+**The log says `LG refused: ERR_005 Check user session`.** LG doesn't recognise the token used to renew Developer Mode. Usual causes are a token saved by an older copy of the installer, signing in to Developer Mode again, or using the same LG account on a second TV. To fix it:
+
+1. Download the latest version and run `deploy.sh` or `deploy.bat` again. This saves a new `devmode-token.txt`.
+2. On Windows, copy it from `Backend\windows` to your companion folder. On a Mac, run `bash install.sh` in `Backend/mac` again.
+3. On Windows, check it with `radar-companion.exe renew`. It should say "Developer session renewed to 1,000 hours."
+
+**The radar doesn't open by itself.** The TV must be on its home screen for 5 minutes, not in an app or on HDMI. Look at `companion.log`: if the home screen appears under a name other than `com.webos.app.home`, add that name to `home_apps` in `config.json` and restart the computer.
+
+**The app disappeared from the TV.** Developer Mode expired, which removes apps installed this way. Turn it on again and reinstall.
+
+Still stuck? [Send me the message you see](https://benzamin.github.io/air-radar/feedback.html).

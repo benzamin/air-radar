@@ -60,6 +60,11 @@ func fakeTV(t *testing.T, app string, got chan M) (*httptest.Server, string) {
 			}
 			switch m["id"] {
 			case "register":
+				mf := m["payload"].(M)["manifest"].(M)
+				if mf["signed"] != nil || mf["signatures"] != nil { // what current LG firmware does
+					c.WriteJSON(M{"id": "register", "type": "error", "error": "403 Pairing rejected: blacklisted certificate detected"})
+					continue
+				}
 				c.WriteJSON(M{"id": "register", "type": "response", "payload": M{"pairingType": "PROMPT"}})
 				c.WriteJSON(M{"id": "register", "type": "registered", "payload": M{"client-key": "k1"}})
 			case "app":

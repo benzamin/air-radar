@@ -57,8 +57,10 @@ function credentials() {
   ares('launch', ['--device', DEV, APP]);
 
   // Lets the companion renew the 1,000-hour developer session.
-  const t = (ares('novacom', ['--device', DEV, '--run', 'cat /var/luna/preferences/devmode_enabled'], true).stdout || '').replace(/\s/g, '');
-  if (t.length > 20) {
+  // LG's tool prints its own messages too, so keep only the line that is a token.
+  const t = (ares('novacom', ['--device', DEV, '--run', 'cat /var/luna/preferences/devmode_enabled'], true).stdout || '')
+    .split(/\r?\n/).map(l => l.trim()).filter(l => /^[0-9A-Za-z]{32,}$/.test(l)).pop();
+  if (t) {
     for (const d of ['windows', 'mac']) { const p = path.join(ROOT, 'Backend', d); if (fs.existsSync(p)) fs.writeFileSync(path.join(p, 'devmode-token.txt'), t, { mode: 0o600 }); }
     say('Saved the developer session token for the companion app.');
   }
